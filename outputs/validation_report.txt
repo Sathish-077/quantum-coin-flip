@@ -1,0 +1,83 @@
+QUANTUM COIN FLIP – QUANTUM RANDOM BIT GENERATOR (QRNG)
+VALIDATION REPORT · actual output of scripts/generate_outputs.py
+========================================================================
+Generated at : 2026-12-22T11:45:55
+Simulator    : Qiskit Aer Simulator (AerSimulator, ideal, noise-free)
+Environment  : Python 3.12.3, Qiskit 2.6.3, qiskit-aer 0.18.4, NumPy 2.5.5, Matplotlib 3.11.2, Streamlit 1.69.0
+Seeds        : recorded runs use Aer seed_simulator = 2026 + offset (for exact reproduction).
+
+1. SINGLE QUANTUM COIN FLIP
+------------------------------------------------------------------------
+Recorded flip (seed 2026) : HEADS (bit 0)
+12 fresh unseeded flips     : TAILS(1), HEADS(0), HEADS(0), HEADS(0), TAILS(1), HEADS(0), HEADS(0), TAILS(1), TAILS(1), HEADS(0), HEADS(0), TAILS(1)
+
+2. MULTIPLE COIN FLIPS (one H-gate circuit, repeated shots)
+------------------------------------------------------------------------
+ Shots |  HEADS (0) |  TAILS (1) |   HEADS % |   TAILS % | Gap from 50%
+    10 |          4 |          6 |    40.00% |    60.00% |       10.00 pp
+   100 |         55 |         45 |    55.00% |    45.00% |        5.00 pp
+   500 |        246 |        254 |    49.20% |    50.80% |        0.80 pp
+  1000 |        522 |        478 |    52.20% |    47.80% |        2.20 pp
+ 10000 |       5012 |       4988 |    50.12% |    49.88% |        0.12 pp   (extra convergence check)
+
+3. QUANTUM RANDOM NUMBER GENERATOR (8 qubits, 10 numbers)
+------------------------------------------------------------------------
+No. |   Binary | Decimal
+  1 | 10101010 |     170
+  2 | 00001001 |       9
+  3 | 10000101 |     133
+  4 | 11111011 |     251
+  5 | 10100000 |     160
+  6 | 00110001 |      49
+  7 | 11010100 |     212
+  8 | 00111010 |      58
+  9 | 01101111 |     111
+ 10 | 01010111 |      87
+Bit balance over 80 bits: 0 -> 40 (50.0%), 1 -> 40 (50.0%)
+
+4. QUANTUM DICE (3 qubits, 600 requested rolls, rejection sampling)
+------------------------------------------------------------------------
+Rolls completed : 600 of 600 in 771 shots and 5 batches
+Rejected shots  : 171 (22.18% of shots; ideal 25%)
+Raw 3-qubit outcomes (shots):
+  000 (0): 93, 001 (1): 109, 010 (2): 100, 011 (3): 91, 100 (4): 116, 101 (5): 91, 110 (6): 73, 111 (7): 98
+Final dice faces (accepted rolls):
+Face | Count |   Share
+   1 |    93 |  15.50%
+   2 |   109 |  18.17%
+   3 |   100 |  16.67%
+   4 |    91 |  15.17%
+   5 |   116 |  19.33%
+   6 |    91 |  15.17%
+
+5. VALIDATION CHECKS
+------------------------------------------------------------------------
+[PASS]  1. Single flip returns HEADS (0) or TAILS (1)  ->  recorded flip with seed 2026: HEADS (bit 0)
+[PASS]  2. 12 fresh unseeded single flips contain both HEADS and TAILS  ->  outcomes: TAILS, HEADS, HEADS, HEADS, TAILS, HEADS, HEADS, TAILS, TAILS, HEADS, HEADS, TAILS
+[PASS]  3. 10 shots: counts add up to the shot count  ->  HEADS 4 + TAILS 6 = 10
+[PASS]  4. 10 shots: percentages match the counts  ->  HEADS 40.00% and TAILS 60.00%
+[PASS]  5. 100 shots: counts add up to the shot count  ->  HEADS 55 + TAILS 45 = 100
+[PASS]  6. 100 shots: percentages match the counts  ->  HEADS 55.00% and TAILS 45.00%
+[PASS]  7. 100 shots: both 0 and 1 appear  ->  HEADS 55, TAILS 45
+[PASS]  8. 500 shots: counts add up to the shot count  ->  HEADS 246 + TAILS 254 = 500
+[PASS]  9. 500 shots: percentages match the counts  ->  HEADS 49.20% and TAILS 50.80%
+[PASS] 10. 500 shots: both 0 and 1 appear  ->  HEADS 246, TAILS 254
+[PASS] 11. 1000 shots: counts add up to the shot count  ->  HEADS 522 + TAILS 478 = 1000
+[PASS] 12. 1000 shots: percentages match the counts  ->  HEADS 52.20% and TAILS 47.80%
+[PASS] 13. 1000 shots: both 0 and 1 appear  ->  HEADS 522, TAILS 478
+[PASS] 14. 1000 shots: HEADS share is between 45% and 55%  ->  HEADS share = 52.20%, TAILS share = 47.80%
+[PASS] 15. 10,000 shots (extra check): HEADS share is between 48% and 52%  ->  HEADS 5012 (50.12%), TAILS 4988 (49.88%)
+[PASS] 16. QRNG: 10 numbers, each 8 bits, decimal equals int(bits, 2)  ->  bitstrings: 10101010, 00001001, 10000101, 11111011, 10100000, 00110001, 11010100, 00111010, 01101111, 01010111
+[PASS] 17. Dice: all 600 requested rolls completed  ->  600 rolls in 771 shots and 5 batches
+[PASS] 18. Dice: every face value is between 1 and 6  ->  rolls stored: 600
+[PASS] 19. Dice: rejected shots are exactly outcomes 6 ('110') and 7 ('111')  ->  171 rejected shots: 110 -> 73, 111 -> 98
+[PASS] 20. Dice: shots used = valid rolls + rejected shots  ->  771 = 600 + 171
+[PASS] 21. Dice: all 6 faces appear and each share is between 8% and 26%  ->  shares: face 1: 15.50%, face 2: 18.17%, face 3: 16.67%, face 4: 15.17%, face 5: 19.33%, face 6: 15.17%
+[PASS] 22. No Python random module in app.py or qrng/*.py  ->  checked app.py and __init__.py, analysis.py, circuits.py, components.py, concepts.py, simulator.py, visuals.py
+[PASS] 23. Coin circuit has exactly one H gate and one measurement  ->  operations: {'h': 1, 'barrier': 1, 'measure': 1}
+[PASS] 24. Dice circuit has 3 qubits, 3 H gates and 3 measurements  ->  qubits: 3, operations: {'h': 3, 'measure': 3, 'barrier': 1}
+
+RESULT: 24 of 24 checks passed.
+
+Note: every value above comes from the Qiskit Aer simulator (an ideal,
+noise-free simulator). These are not measurements from real quantum hardware.

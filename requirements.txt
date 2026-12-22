@@ -1,0 +1,10 @@
+# Quantum Coin Flip – QRNG · tested with Python 3.12 (works on Python 3.10+)
+qiskit==2.6.3
+qiskit-aer==0.18.4
+numpy==2.5.5
+matplotlib==3.11.2
+streamlit==1.69.0
+# Optional helper: lets Qiskit draw circuits with Matplotlib (circuit.draw("mpl"))
+pylatexenc==2.11
+
+pyarrow==24.0.0

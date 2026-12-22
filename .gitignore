@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Streamlit / OS
+.DS_Store
+Thumbs.db
+
+# Keep generated evidence in outputs/, but ignore temporary files
+*.tmp
